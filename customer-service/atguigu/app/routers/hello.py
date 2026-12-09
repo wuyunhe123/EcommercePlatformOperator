@@ -17,3 +17,6 @@ async def get_db():
     async with session_factory() as session:
         result = await session.execute(text("select 1"))  # cursorResult
         print(result.scalar())
+
+
+#123
