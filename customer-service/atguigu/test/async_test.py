@@ -1,13 +1,23 @@
+<<<<<<< HEAD
 from venv import create
 
 from sqlalchemy import String, select
 from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker, AsyncSession
 from sqlalchemy.orm import sessionmaker, DeclarativeBase, Mapped, mapped_column
 from uvicorn.loops import auto
+=======
+import asyncio
+import selectors
+from asyncio import WindowsSelectorEventLoopPolicy
+from sqlalchemy import String, select
+from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+>>>>>>> 666a7c97c23f83e63fde7ca0bce8976f6355e099
 
 from atguigu.common.event_loop import run_async
 from atguigu.common.settings import get_settings
 
+<<<<<<< HEAD
 
 
 #1.创建异步引擎(async异步 sync同步)
@@ -17,33 +27,62 @@ engine = create_async_engine(url=get_settings().database_url,echo=False)
 #2.创建异步session工厂
 
 AsyncSessionFactory = async_sessionmaker(engine,expire_on_commit=False)
+=======
+# 1. 创建异步引擎（async异步  sync同步）
+engine = create_async_engine(url=get_settings().database_url, echo=False)
+
+# 2. 创建异步session工厂
+AsyncSessionFactory = async_sessionmaker(engine,expire_on_commit=True)
+>>>>>>> 666a7c97c23f83e63fde7ca0bce8976f6355e099
 
 
 class Base(DeclarativeBase):
     pass
 
+<<<<<<< HEAD
 class User(Base):
     __tablename__ = "users"
 
     #自增主键
 
     id: Mapped[int] = mapped_column(primary_key=True,autoincrement=True)
+=======
+
+class User(Base):
+    __tablename__ = "users"
+
+    # 自增主键
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+>>>>>>> 666a7c97c23f83e63fde7ca0bce8976f6355e099
     name: Mapped[str] = mapped_column(String(20))
 
     def __repr__(self):
         return f"id:{self.id},name:{self.name}"
 
+<<<<<<< HEAD
 async def select_demo():
     async with AsyncSessionFactory() as session:
         print("1.新增")
+=======
+
+async def select_demo():
+    async with AsyncSessionFactory() as session:
+        print("1. 新增")
+>>>>>>> 666a7c97c23f83e63fde7ca0bce8976f6355e099
         user = User(name="张三")
         session.add(user)
         await session.commit()
 
         print("2. 查询")
         stmt = select(User)
+<<<<<<< HEAD
         db_user = (await session.scalars(stmt)).all()
         print(f"查询结果：{db_user}")
+=======
+        db_user = (await session.scalars(stmt)).all()  # session.scalars(statement1).all()
+        print(f"查询结果: {db_user}")
+
+>>>>>>> 666a7c97c23f83e63fde7ca0bce8976f6355e099
 
 async def compare_expire_on_commit():
     async with AsyncSessionFactory() as session:
@@ -52,11 +91,17 @@ async def compare_expire_on_commit():
         await session.commit()
         try:
             print(
+<<<<<<< HEAD
                 f"commit 后直接读取属性：user_tom.name = {user_tom.name}"
             )
         except Exception as e:
             print(f"原因：commit 后属性已过期，异步环境禁止隐式发起同步查询！\n 报错详情：{e}")
 
+=======
+                f"commit 后直接读取属性: user_tom.id = {user_tom.name}")
+        except Exception as e:
+            print(f"原因：commit 后属性已过期，异步环境禁止隐式发起同步查询！\n   报错详情: {e}")
+>>>>>>> 666a7c97c23f83e63fde7ca0bce8976f6355e099
 
 
 async def main():
@@ -66,6 +111,7 @@ async def main():
 
     # 异步连接   操作同步建表语句。能够桥接异步连接对同步语句的操作 ：连接对象手上.run_sync()
     # sqlalchemy 提供了一个桥接异步连接操作同步动作的方法：异步连接.run_sync(同步动作)
+<<<<<<< HEAD
     async with  engine.begin() as con:
         await con.run_sync(Base.metadata.create_all)
     #2.运行select
@@ -73,14 +119,36 @@ async def main():
     # await compare_expire_on_commit()
 
     #3.关闭引擎
+=======
+    # async with  engine.begin() as con:
+    #     await con.run_sync(Base.metadata.create_all)
+
+    #
+    # # 2. 运行select
+    # await select_demo()
+    await compare_expire_on_commit()
+    #
+    # # 3. 关闭引擎
+>>>>>>> 666a7c97c23f83e63fde7ca0bce8976f6355e099
     await engine.dispose()
 
 
 if __name__ == '__main__':
+<<<<<<< HEAD
 
     run_async(main())
 
 
+=======
+    run_async(main())
+
+
+
+
+
+
+
+>>>>>>> 666a7c97c23f83e63fde7ca0bce8976f6355e099
     # 原因：windows平台提供的ProactorEventLoop，和很多第三方的驱动【Psycopg】包都不能兼容
     # 只需要将windows平台提供的ProactorEventLoop对象替换成所有平台操作系统层面()都支持的事件循环对象即可(SelectorEventLoop)。
     # python-sdk中可以获取到所有平台都支持的事件循环对象。 selectors
@@ -98,6 +166,9 @@ if __name__ == '__main__':
 # 当在访问 user_tom.name 时，SQLAlchemy 发现这个属性处于“过期”状态，会自动在后台偷偷发一条SQL去数据库把最新数据重新拉回来填进属性里。
 # 同步环境下，这一步是无感
 # 异步环境下，因为访问属性 user_tom.name 是普通同步语法（不能写 await），SQLAlchemy 无法在同步属性访问器里隐式执行异步 I/O 查询，所以直接抛出异常
+<<<<<<< HEAD
 
 
 
+=======
+>>>>>>> 666a7c97c23f83e63fde7ca0bce8976f6355e099

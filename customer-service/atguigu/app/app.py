@@ -3,6 +3,7 @@
 """
 
 from fastapi import FastAPI
+<<<<<<< HEAD
 from fastapi.middleware.cors import CORSMiddleware
 
 from atguigu.app.routers import hello, chat
@@ -20,3 +21,12 @@ app.add_middleware(
 
 app.include_router(hello.router)
 app.include_router(chat.router)
+=======
+from  atguigu.app.routers import  hello
+
+
+
+
+app = FastAPI()
+app.include_router(hello.router)
+>>>>>>> 666a7c97c23f83e63fde7ca0bce8976f6355e099

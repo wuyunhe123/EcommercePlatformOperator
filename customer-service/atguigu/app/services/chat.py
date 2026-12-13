@@ -1,5 +1,6 @@
 """
 有状态的组件，用类
+<<<<<<< HEAD
 无状态的组件，用方法
 """
 from datetime import timedelta
@@ -369,3 +370,24 @@ class ChatService:
             self._session.add(turn)
 
         return turn
+=======
+无状态的组件，方法
+"""
+from typing import Any
+from sqlalchemy.ext.asyncio import  AsyncSession
+class ChatService:
+
+
+
+    def  __init__(self,session:AsyncSession):
+        self._session=session
+
+
+
+    def  process_chat(self)->dict[str,Any]:
+        """
+        处理对话聊天的逻辑 查库（session）
+        :return:
+        """
+        pass
+>>>>>>> 666a7c97c23f83e63fde7ca0bce8976f6355e099

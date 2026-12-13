@@ -1,9 +1,18 @@
 """
+<<<<<<< HEAD
 uvicorn web 服务的启动入口
 
 1.定义FastAPI
 2.定义路由
 3.启动web服务
+=======
+uvicorn web服务的启动入口
+
+1. 定义FastAPI
+2. 定义路由
+3. 启动web服务
+
+>>>>>>> 666a7c97c23f83e63fde7ca0bce8976f6355e099
 """
 import uvicorn
 
@@ -11,6 +20,7 @@ from atguigu.common.event_loop import run_async
 from atguigu.common.settings import get_settings
 
 
+<<<<<<< HEAD
 
 async def start_async_uvicorn():
     """
@@ -20,16 +30,34 @@ async def start_async_uvicorn():
 
     #1.从uvicorn获取Server对象
 
+=======
+async def start_async_uvicorn():
+    """
+    用异步方式启动uvicorn即可
+    :return:
+    """
+    # 1. 从uvicorn获取Server对象
+>>>>>>> 666a7c97c23f83e63fde7ca0bce8976f6355e099
     server = uvicorn.Server(config=uvicorn.Config(
         app="atguigu.app.app:app",
         host=settings.api_host,
         port=settings.api_port,
+<<<<<<< HEAD
         loop="none"   #一定不会用默认的事件循环对象，用外部定义的
 
     ))
 
     #2.异步方式启动 uvicorn
     await server.serve()
+=======
+        loop="none"  # 一定不会用默认的事件循环对象，用外部自定义的
+    ))
+
+    # 2. 异步方式启动 uvicorn
+    await server.serve()
+
+
+>>>>>>> 666a7c97c23f83e63fde7ca0bce8976f6355e099
 if __name__ == '__main__':
     settings = get_settings()
 
